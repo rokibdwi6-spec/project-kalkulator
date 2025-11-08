@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>coba sampai bisa</title>
+</head>
+<style>
+body{
+    background-color: #847f7f;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    font-family: sans-serif;
+    display: flex;
+    height: 100vh;
+}
+.calc{
+    background-color: #5a5a5a;
+    width: 40%;
+    height: 60%;
+
+}
+#layar{
+    width: 100%;
+    height: 50px;
+    text-align: right;
+    margin-bottom: 10px;
+    font-size: 20px;
+    padding: 5px;
+    border-radius: 10px;
+    border: 1px solid #847f7f;
+
+}
+.tombol{
+    gap: 10px;
+    /* background: #864343; */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+button{
+    cursor: pointer;
+    border-radius: 10px;
+    background: #9921b1;
+    border: none;
+    color: aliceblue;
+    font-size: 15px;        
+}
+</style>
+<body>
+    <div class="calc">
+        <input type="text"  id="layar" disabled>
+        <div class="tombol">
+            <button onclick="hapus()">c</button>
+            <button onclick="hapusakhir()"><=</button>
+            <button onclick="persen()">%</button>
+            <button onclick="klik()">\</button>
+            
+            <button onclick="klik('7')">7</button>
+            <button onclick="klik('8')">8</button>
+            <button onclick="klik('9')">9</button>
+            <button onclick="klik('*')">x</button>
+            
+            <button onclick="klik('4')">4</button>
+            <button onclick="klik('5')">5</button>
+            <button onclick="klik('6')">6</button>
+            <button onclick="klik('+')">+</button>
+
+            <button onclick="klik('1')">1</button>
+            <button onclick="klik('2')">2</button>
+            <button onclick="klik('3')">3</button>
+            <button onclick="klik('-')">-</button>
+            
+            <button onclick="klik('0')">0</button>
+            <button onclick="klik('.')">.</button>
+            <button onclick="hasil()">=</button>
+
+        </div>
+    </div>
+</body>
+</html>

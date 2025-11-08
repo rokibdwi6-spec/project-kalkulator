@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        background: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        height: 100vh;
+        font-family: sans-serif;
+    }
+    .calc{
+        background: #aaaaaa;
+        padding: 20px;
+
+    }
+    input{
+        width: 100%;
+        height: 50px;
+        text-align: right;
+        margin-bottom: 10px;
+        
+    }
+    .tombol{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        
+    }
+    button{
+        border: none;
+        padding: 10px;
+        border-radius: 10px;
+        font-size: 20px;
+    }
+    button.ui{
+
+    }
+</style>
+<body>
+    <div class="calc">
+        <input type="text"  id="kotak" disabled>
+        <div class="tombol">
+            <button onclick="hapus()">c</button>
+            <button onclick="delakhir()"><=</button>
+            <button onclick="persen()">%</button>
+            <button onclick="klik('/')">/</button>
+
+            <button onclick="klik('9')">9</button>
+            <button onclick="klik('8')">8</button>
+            <button onclick="klik('7')">7</button>
+            <button onclick="klik('x')">x</button>
+
+            <button onclick="klik('6')">6</button>
+            <button onclick="klik('5')">4</button>
+            <button onclick="klik('4')">5</button>
+            <button onclick="klik('-')">-</button>
+
+            <button onclick="klik('3')">3</button>
+            <button onclick="klik('2')">2</button>
+            <button onclick="klik('1')">1</button>
+            <button onclick="klik('+')">+</button>
+
+            <button onclick="klik('0')">0</button>
+            <button onclick="klik('.')">.</button>
+            <button class="ui" style="grid-column: span 2;" onclick="samadengan('')">=</button>
+            
+
+        </div>
+    </div>
+</body>
+<script>
+    const a = document.getElementById('kotak');
+    function klik(piw){
+        a.value += piw;
+    }
+    function hapus(){
+        a.value = "";
+    }
+    function delakhir(){
+        a.value = a.value.slice(0. -1);
+    }
+    function samadengan(){
+        try{
+            a.value = eval(a.value);
+        }catch{
+            a.value = "eror"
+        }
+    }
+</script>
+</html>

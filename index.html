@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Sederhana</title>
+</head>
+<body>
+  <center>
+    <h2>Kalkulator Sederhana</h2>
+    <div>
+      <input type="text" id="hasil" disabled size="25">
+      <br><br>
+      <button onclick="klik('7')">7</button>
+      <button onclick="klik('8')">8</button>
+      <button onclick="klik('9')">9</button>
+      <button onclick="klik('/')">/</button><br>
+      <button onclick="klik('4')">4</button>
+      <button onclick="klik('5')">5</button>
+      <button onclick="klik('6')">6</button>
+      <button onclick="klik('*')">*</button><br>
+      <button onclick="klik('1')">1</button>
+      <button onclick="klik('2')">2</button>
+      <button onclick="klik('3')">3</button>
+      <button onclick="klik('-')">-</button><br>
+      <button onclick="klik('0')">0</button>
+      <button onclick="klik('.')">.</button>
+      <button onclick="hitung()">=</button>
+      <button onclick="tambahInput('+')">+</button><br><br>
+      <button onclick="hapus()" style="width:120px">C</button>
+      <button onclick="hapusSatu()" style="width:120px">⌫ Delete</button>
+    </div>
+  </center>
+
+  <script>
+    let layar = document.getElementById("hasil");
+
+    function tambahInput(val) {
+      layar.value += val;
+    }
+
+    function hapus() {
+      layar.value = "";
+    }
+
+    function hapusSatu() {
+      layar.value = layar.value.slice(0, -1);
+    }
+
+    function hitung() {
+      try {
+        layar.value = Function("return " + layar.value)();
+      } catch {
+        layar.value = "Error";
+      }
+    }
+  </script>
+</body>
+</html>
